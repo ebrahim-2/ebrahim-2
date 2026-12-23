@@ -1,4 +1,4 @@
-[![Ebrahim Alkhamesi — Founder of Mosaed · Local-first systems](./systems.png)](https://ebrahim.pro)
+[![Ebrahim Alkhamesi — Founder of Mosaed · Local-first systems](./banner.png)](https://ebrahim.pro)
 
 I built [Mosaed](https://mosaed.app)’s **local-first sync engine** in TypeScript for iOS, Android and the web.
 
