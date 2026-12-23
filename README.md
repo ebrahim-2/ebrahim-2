@@ -1,6 +1,8 @@
 [![Ebrahim Alkhamesi — Founder of Mosaed · Local-first systems](./banner.png)](https://ebrahim.pro)
 
-I built [Mosaed](https://mosaed.app)’s local-first sync engine in TypeScript for iOS, Android and the web.
+I’m Ebrahim, a self-taught software engineer. I started with JavaScript and Python, landed my first remote internship in 2019, and went on to build mobile apps and booking systems.
+
+Today I’m building [Mosaed](https://mosaed.app), a local-first ledger for businesses that sell on credit. I built the TypeScript sync engine that powers its iOS, Android and web apps.
 
 ### Selected work
 
