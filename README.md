@@ -1,22 +1,31 @@
-[![Ebrahim Alkhamesi — Founder of Mosaed and software engineer in Sana’a, Yemen](./sanaa.png)](https://ebrahim.pro)
+[![Ebrahim Alkhamesi • Local-first systems and applied AI • Sana’a, Yemen](./local-first.png)](https://ebrahim.pro)
 
-## What happens when a shop loses internet mid-payment?
+I’m a software engineer and the founder of **[Mosaed](https://mosaed.app)**. I build sync engines that keep apps usable offline and AI assistants that work with live application data.
 
-In Yemen, I saw shopkeepers and customers disagree over what was still owed. The shop had a paper notebook. The customer often had no way to check it.
+[Portfolio](https://ebrahim.pro)　·　[LinkedIn](https://www.linkedin.com/in/ebrahim-alkamesi-368470187/)　·　[Email](mailto:contact@ebrahim.pro)
 
-I built **[Mosaed](https://mosaed.app)** so a seller can record a payment on a phone, even offline. The balance changes immediately. Once the phone syncs, the customer can check the same payment with the seller’s permission.
+## Local-first systems
 
-I’m Mosaed’s founder and sole developer. I built the mobile ledger with React Native, Expo and SQLite, and the web dashboard with React.
+I built a shared TypeScript sync engine for **iOS, Android and the web**. The core handles synchronization. Platform adapters connect it to SQLite in React Native and the browser.
 
-**[Explore Mosaed →](https://mosaed.app)**　 [How offline sync works](https://ebrahim.pro/projects/mosaed)　 [Android](https://play.google.com/store/apps/details?id=com.ebrahim_ye.mosaed)
+| Engineering problem | How I handled it in [Mosaed](https://ebrahim.pro/projects/mosaed) |
+| :--- | :--- |
+| **The app closes during a write** | I commit the local change and its outbox entry in one SQLite transaction. They succeed or fail together. |
+| **The server commits but the response is lost** | The client retries with the same operation identity. For receipted operations, the server can return the stored result without applying the change twice. |
+| **A device misses updates** | Each client pulls changes from a PostgreSQL change log using a cursor. If that cursor is too old, the client can rebuild its local view from a resumable snapshot. |
 
-## Selected work at Move Forward
+## Applied AI
 
-| Product | What I built |
-| --- | --- |
-| [Ehjezlee](https://ebrahim.pro/projects/ehjezlee-platform) | I led the booking project and built the API and admin tools that keep guests, hosts and support staff on the same calendar. |
-| [Ehjezlee search](https://ebrahim.pro/projects/ai-assistant-ehjezlee) | A guest can ask for a place near the beach, then say “something cheaper” without losing the location. I connected the assistant to live listings using FastAPI and LangGraph. |
-| [Malaeb](https://ebrahim.pro/projects/malaeb-yemen) | I built a calendar that helps sports venues manage reservations and resolve scheduling conflicts. |
-| [Talabya](https://ebrahim.pro/projects/talabya-platform) | I built the merchant portal and admin panel for an e-commerce platform. |
+**Read-only agents**　·　`LangGraph` `TypeScript` `Bun` `SSE`
 
-[Portfolio](https://ebrahim.pro)　·　[LinkedIn](https://www.linkedin.com/in/ebrahim-alkamesi-368470187/)　·　[contact@ebrahim.pro](mailto:contact@ebrahim.pro)
+I built Mosaed’s assistant to answer questions about business data. I enforce read-only access in the tool executor. The model can query records, but it has no write tools to call. The mobile client receives answers over a server-sent event stream.
+
+**[Conversational search](https://ebrahim.pro/projects/ai-assistant-ehjezlee)**　·　`Python` `FastAPI` `OpenAI` `LangGraph` `WebSockets`
+
+I connected Ehjezlee’s assistant to live property listings. When a guest asks for a beachfront chalet and then says “something cheaper,” the assistant updates the budget while keeping the location filter. The search runs against the listing database.
+
+## Backend & product engineering
+
+- **[Ehjezlee](https://ebrahim.pro/projects/ehjezlee-platform)** — I led the booking platform from MongoDB schema design to deployment. I built the NestJS API and React admin panel, with live availability across three apps.
+- **[Malaeb](https://ebrahim.pro/projects/malaeb-yemen)** — I built a React scheduling dashboard for sports venues to review bookings and resolve calendar conflicts.
+- **[Talabya](https://ebrahim.pro/projects/talabya-platform)** — I built the merchant portal and admin panel for an e-commerce platform.
